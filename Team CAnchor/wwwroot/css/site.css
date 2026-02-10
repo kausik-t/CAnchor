@@ -1,0 +1,1671 @@
+/* Navigation and General */
+.nav-logo {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(135deg, #f5f0ff 0%, #ede5ff 50%, #ffffff 100%);
+    padding: 3rem 2rem;
+    min-height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-content {
+    text-align: center;
+    max-width: 900px;
+    width: 100%;
+}
+
+.hero-logo {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 1.5rem;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(111, 66, 193, 0.2);
+    border: 4px solid rgba(111, 66, 193, 0.1);
+    transition: transform 0.3s ease;
+}
+
+    .hero-logo:hover {
+        transform: scale(1.05);
+    }
+
+    .hero-logo img {
+        width: 100%;
+        height: 100%;
+    }
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(90deg, #6f42c1, #a876d5);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero-subtitle {
+    font-size: 1.5rem;
+    color: #5a3397;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+
+.hero-description {
+    font-size: 1.1rem;
+    color: #6f42c1;
+    margin-bottom: 2rem;
+    line-height: 1.8;
+    max-width: 750px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.cta-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 2.5rem;
+}
+
+.btn-primary-cta {
+    background: linear-gradient(90deg, #6f42c1, #a876d5);
+    color: #fff;
+    border: 0;
+    padding: 1rem 2.5rem;
+    font-weight: 600;
+    font-size: 1.1rem;
+    border-radius: 8px;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(111, 66, 193, 0.3);
+}
+
+    .btn-primary-cta:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 28px rgba(111, 66, 193, 0.4);
+        color: #fff;
+    }
+
+/* Features Section */
+.features-section {
+    padding: 4rem 2rem;
+    background: #f9f7ff;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.feature-card {
+    background: white;
+    border-radius: 16px;
+    padding: 2rem;
+    border: 2px solid rgba(111, 66, 193, 0.15);
+    box-shadow: 0 8px 24px rgba(111, 66, 193, 0.08);
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+    .feature-card:hover {
+        transform: translateY(-8px);
+        border-color: rgba(111, 66, 193, 0.3);
+        box-shadow: 0 16px 40px rgba(111, 66, 193, 0.15);
+    }
+
+.feature-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.feature-card h5 {
+    color: #6f42c1;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.feature-card p {
+    color: #6f42c1;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* Titles */
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 1rem;
+    color: #6f42c1;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: #6c757d;
+    margin-bottom: 2rem;
+}
+
+/* Contract Details */
+.contract-details {
+    padding: 4rem 2rem;
+}
+
+.contract-info {
+    background: linear-gradient(135deg, rgba(111, 66, 193, 0.08), rgba(168, 118, 213, 0.05));
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+    .contract-info h4 {
+        color: #6f42c1;
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+
+    .contract-info p {
+        color: #6c757d;
+        margin-bottom: 0.5rem;
+    }
+
+.bg-purple-theme {
+    background-color: #6f42c1 !important; /* This matches your "CAnchor" purple theme */
+}
+
+/* Custom Login Button Style */
+/* Custom Login Button with White Font */
+.btn-login-theme {
+    color: #ffffff !important; /* Force font color to white */
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    background-color: transparent;
+    padding: 5px 20px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+    .btn-login-theme:hover {
+        background-color: rgba(255, 255, 255, 0.2);
+        border-color: #ffffff;
+        color: #ffffff !important; /* Ensure it stays white on hover */
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+    }
+
+/* Footer Section - Exact Style from Image 2 */
+.custom-footer {
+    background-color: #1a1a1a;
+    padding: 60px 0 30px 0;
+    color: #ffffff;
+}
+
+.footer-logo-text {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.footer-social-row {
+    display: flex;
+    gap: 25px; /* Spacing for the social icons */
+}
+
+.social-icon {
+    color: #ffffff !important;
+    font-size: 1.5rem;
+    text-decoration: none;
+}
+
+.footer-header {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+.footer-list li {
+    font-size: 0.95rem;
+    margin-bottom: 15px;
+    color: #d1d1d1;
+}
+
+.footer-list a {
+    color: #d1d1d1;
+    text-decoration: none;
+}
+
+/* auth-layout.css */
+
+
+html, body {
+    margin: 0 !important; /* Forces the removal of the white border */
+    padding: 0 !important;
+    height: 100%;
+    width: 100%;
+    overflow-x: hidden; /* Prevents horizontal shifting */
+}
+
+.auth-page-wrapper {
+    min-height: 100vh;
+    width: 100vw;
+    background: linear-gradient(135deg, #6f42c1 0%, #4b2a8b 50%, #2d1b4e 100%);
+    background-size: cover;
+    background-attachment: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 15px;
+    position: relative;
+    box-sizing: border-box; /* ADD THIS: Keeps the 100vw from breaking due to padding */
+}
+
+/* DO NOT CHANGE THE REST OF YOUR CODE BELOW */
+.auth-form-card, .register-card {
+    background: rgba(255, 255, 255, 0.98);
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    width: 100%;
+    max-width: 500px;
+    z-index: 10;
+}
+/* ... rest of your code ... */
+
+
+/* Header/Brand Styles */
+.brand-name {
+    color: #6f42c1;
+    font-weight: 800;
+    margin-bottom: 0;
+}
+
+.brand-sub {
+    color: #888;
+    font-size: 0.85rem;
+}
+
+/* Input and Button Styles */
+.form-label {
+    font-weight: 600;
+    color: #333;
+}
+
+.btn-purple-grad {
+    background: linear-gradient(90deg, #6f42c1, #a876d5);
+    color: white;
+    font-weight: 700;
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    transition: 0.3s ease;
+}
+
+    .btn-purple-grad:hover {
+        opacity: 0.9;
+        color: white;
+        transform: translateY(-2px);
+    }
+
+/* Reset defaults */
+/* Navigation and General */
+.nav-logo {
+    width: 32px !important;
+    height: 32px !important;
+    border-radius: 50%;
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(135deg, #f5f0ff 0%, #ede5ff 50%, #ffffff 100%);
+    padding: 3rem 2rem;
+    min-height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-content {
+    text-align: center;
+    max-width: 900px;
+    width: 100%;
+}
+
+.hero-logo {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 1.5rem;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(111, 66, 193, 0.2);
+    border: 4px solid rgba(111, 66, 193, 0.1);
+    transition: transform 0.3s ease;
+}
+
+    .hero-logo:hover {
+        transform: scale(1.05);
+    }
+
+    .hero-logo img {
+        width: 100%;
+        height: 100%;
+    }
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(90deg, #6f42c1, #a876d5);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero-subtitle {
+    font-size: 1.5rem;
+    color: #5a3397;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+
+.hero-description {
+    font-size: 1.1rem;
+    color: #6f42c1;
+    margin-bottom: 2rem;
+    line-height: 1.8;
+    max-width: 750px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.cta-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 2.5rem;
+}
+
+.btn-primary-cta {
+    background: linear-gradient(90deg, #6f42c1, #a876d5);
+    color: #fff;
+    border: 0;
+    padding: 1rem 2.5rem;
+    font-weight: 600;
+    font-size: 1.1rem;
+    border-radius: 8px;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(111, 66, 193, 0.3);
+}
+
+    .btn-primary-cta:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 28px rgba(111, 66, 193, 0.4);
+        color: #fff;
+    }
+
+/* Features Section */
+.features-section {
+    padding: 4rem 2rem;
+    background: #f9f7ff;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.feature-card {
+    background: white;
+    border-radius: 16px;
+    padding: 2rem;
+    border: 2px solid rgba(111, 66, 193, 0.15);
+    box-shadow: 0 8px 24px rgba(111, 66, 193, 0.08);
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+    .feature-card:hover {
+        transform: translateY(-8px);
+        border-color: rgba(111, 66, 193, 0.3);
+        box-shadow: 0 16px 40px rgba(111, 66, 193, 0.15);
+    }
+
+.feature-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.feature-card h5 {
+    color: #6f42c1;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.feature-card p {
+    color: #6f42c1;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* Titles */
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 1rem;
+    color: #6f42c1;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: #6c757d;
+    margin-bottom: 2rem;
+}
+
+/* Contract Details */
+.contract-details {
+    padding: 4rem 2rem;
+}
+
+.contract-info {
+    background: linear-gradient(135deg, rgba(111, 66, 193, 0.08), rgba(168, 118, 213, 0.05));
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+    .contract-info h4 {
+        color: #6f42c1;
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+
+    .contract-info p {
+        color: #6c757d;
+        margin-bottom: 0.5rem;
+    }
+
+.bg-purple-theme {
+    background-color: #6f42c1 !important; /* This matches your "CAnchor" purple theme */
+}
+
+/* Custom Login Button Style */
+/* Custom Login Button with White Font */
+.btn-login-theme {
+    color: #ffffff !important; /* Force font color to white */
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    background-color: transparent;
+    padding: 5px 20px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+    .btn-login-theme:hover {
+        background-color: rgba(255, 255, 255, 0.2);
+        border-color: #ffffff;
+        color: #ffffff !important; /* Ensure it stays white on hover */
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+    }
+
+/* Footer Section - Exact Style from Image 2 */
+.custom-footer {
+    background-color: #1a1a1a;
+    padding: 60px 0 30px 0;
+    color: #ffffff;
+}
+
+.footer-logo-text {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.footer-social-row {
+    display: flex;
+    gap: 25px; /* Spacing for the social icons */
+}
+
+.social-icon {
+    color: #ffffff !important;
+    font-size: 1.5rem;
+    text-decoration: none;
+}
+
+.footer-header {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+.footer-list li {
+    font-size: 0.95rem;
+    margin-bottom: 15px;
+    color: #d1d1d1;
+}
+
+.footer-list a {
+    color: #d1d1d1;
+    text-decoration: none;
+}
+
+/* auth-layout.css */
+
+/* Remove any browser padding/margin */
+/*html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.auth-full-page {
+    min-height: 100vh;
+    width: 100%;*/ /* Use 100% instead of vw to be safer with scrollbars */
+/*margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #6f42c1 0%, #4b2a8b 50%, #2d1b4e 100%);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}*/
+
+/* Form Card Styling */
+/*.auth-form-card {
+    background: rgba(255, 255, 255, 0.98);
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    width: 100%;
+    z-index: 10;
+}*/
+/* 1. Force the root elements to be exactly the size of the window */
+html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden; /* Prevents side-scrolling white gaps */
+}
+
+/* 2. Unified Page Wrapper */
+.auth-full-page, .auth-page-wrapper {
+    min-height: 100vh;
+    width: 100%; /* Uses 100% of parent width */
+    margin: 0;
+    padding: 20px; /* Safety padding for mobile so card doesn't touch edges */
+    /* Background logic */
+    background: linear-gradient(135deg, #6f42c1 0%, #4b2a8b 50%, #2d1b4e 100%);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    /* Centering the card */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box; /* Crucial: keeps padding inside the 100% width */
+}
+
+/* 3. Ensure the login card doesn't stretch too wide on desktop */
+.auth-form-card, .register-card {
+    background: rgba(255, 255, 255, 0.98);
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    width: 100%;
+    max-width: 450px; /* This keeps the white card looking like a card */
+    z-index: 10;
+}
+
+/* Header/Brand Styles */
+.brand-name {
+    color: #6f42c1;
+    font-weight: 800;
+    margin-bottom: 0;
+}
+
+.brand-sub {
+    color: #888;
+    font-size: 0.85rem;
+}
+
+/* Input and Button Styles */
+.form-label {
+    font-weight: 600;
+    color: #333;
+}
+
+.btn-purple-grad {
+    background: linear-gradient(90deg, #6f42c1, #a876d5);
+    color: white;
+    font-weight: 700;
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    transition: 0.3s ease;
+}
+
+    .btn-purple-grad:hover {
+        opacity: 0.9;
+        color: white;
+        transform: translateY(-2px);
+    }
+
+/* Reset defaults */
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+}
+
+.auth-page-wrapper {
+    /* Full screen purple gradient */
+    min-height: 100vh;
+    width: 100vw;
+    background: linear-gradient(135deg, #6f42c1 0%, #4b2a8b 50%, #2d1b4e 100%);
+    background-size: cover;
+    /* LOCKS the background so it doesn't move or turn white when scrolling */
+    background-attachment: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 15px; /* Extra padding for scrolling on mobile */
+    position: relative;
+}
+
+.register-card {
+    background: rgba(255, 255, 255, 0.98);
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    width: 100%;
+    max-width: 500px; /* Exact width from your request */
+    z-index: 10;
+}
+
+.brand-purple {
+    color: #6f42c1;
+    font-weight: 800;
+}
+
+/* Gradient Button Style */
+.btn-register-submit {
+    background: linear-gradient(90deg, #6f42c1, #a876d5);
+    color: white;
+    font-weight: 700;
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+    .btn-register-submit:hover {
+        opacity: 0.95;
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(111, 66, 193, 0.3);
+    }
+
+/* Form refinement */
+.form-control {
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+
+    .form-control:focus {
+        border-color: #6f42c1;
+        box-shadow: 0 0 0 0.25rem rgba(111, 66, 193, 0.1);
+    }
+
+.brand-purple {
+    color: #6f42c1;
+    font-weight: 800;
+}
+
+/* Gradient Button Style */
+.btn-register-submit {
+    background: linear-gradient(90deg, #6f42c1, #a876d5);
+    color: white;
+    font-weight: 700;
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+    .btn-register-submit:hover {
+        opacity: 0.95;
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(111, 66, 193, 0.3);
+    }
+
+/* Form refinement */
+.form-control {
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+
+    .form-control:focus {
+        border-color: #6f42c1;
+        box-shadow: 0 0 0 0.25rem rgba(111, 66, 193, 0.1);
+    }
+
+/* Ensure the browser body doesn't add its own padding */
+html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    height: 100%;
+    width: 100%;
+}
+
+.register-bg {
+    /* Full screen width and height */
+    min-height: 100vh;
+    width: 100%;
+    /* Exact Purple Gradient */
+    background: linear-gradient(135deg, #6f42c1 0%, #4b2a8b 50%, #2d1b4e 100%);
+    background-size: cover;
+    /* STOPS BACKGROUND FROM MOVING WHEN SCROLLING */
+    background-attachment: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 10px;
+}
+
+.register-card {
+    background: rgba(255, 255, 255, 0.98);
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    width: 100%;
+    max-width: 500px; /* Adjust based on your preference */
+}
+
+.brand-purple {
+    color: #6f42c1;
+    font-weight: 800;
+}
+
+.btn-register {
+    background: linear-gradient(90deg, #6f42c1, #a876d5);
+    color: white;
+    font-weight: 700;
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+}
+
+.stat-card {
+    transition: transform 0.2s;
+}
+
+    .stat-card:hover {
+        transform: translateY(-5px);
+    }
+
+.dashboard-hero {
+    background-color: #f8f9fa;
+    border-left: 5px solid #6f42c1;
+}
+
+.activity-item {
+    font-size: 0.9rem;
+}
+
+.recent-table th {
+    background-color: #f1f1f1;
+    font-size: 0.85rem;
+}
+
+.password-strength {
+    margin-top: 0.5rem;
+    height: 4px;
+    background: #e0e0e0;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.password-strength-bar {
+    height: 100%;
+    width: 0%;
+    transition: all 0.3s ease;
+}
+
+    .password-strength-bar.weak {
+        width: 33%;
+        background: #dc3545;
+    }
+
+    .password-strength-bar.fair {
+        width: 66%;
+        background: #ffc107;
+    }
+
+    .password-strength-bar.strong {
+        width: 100%;
+        background: #28a745;
+    }
+
+.password-strength-text {
+    font-size: 0.75rem;
+    margin-top: 0.25rem;
+    color: #6c757d;
+}
+
+.password-toggle {
+    cursor: pointer;
+    color: #6f42c1;
+    font-weight: 600;
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+}
+
+/* Full-screen background for Login/Register */
+.bg-purple-gradient {
+    background: linear-gradient(135deg, #6f42c1 0%, #4b2a8b 50%, #2d1b4e 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+}
+
+/* Base Body Styles for Dashboard */
+body {
+    background-color: #f8f9fa; /* Light grey for dashboard contrast */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.card-custom {
+    background: #ffffff;
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+    /* Hover effect for Dashboard stat cards */
+    .card-custom:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 35px rgba(111, 66, 193, 0.2);
+    }
+
+.card-header-custom {
+    background-color: transparent;
+    border-bottom: 1px solid #eee;
+    font-weight: 700;
+    color: #4b2a8b;
+    padding: 1.25rem;
+}
+
+/* Primary Purple Action Button */
+.btn-canchor {
+    background: linear-gradient(90deg, #6f42c1, #a876d5);
+    border: none;
+    color: white;
+    font-weight: 600;
+    padding: 10px 25px;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+    .btn-canchor:hover {
+        background: linear-gradient(90deg, #5a32a3, #8e5eb5);
+        color: #fff;
+        box-shadow: 0 5px 15px rgba(111, 66, 193, 0.4);
+    }
+
+/* Modern Form Inputs */
+.form-control {
+    border-radius: 8px;
+    padding: 12px;
+    border: 1px solid #dee2e6;
+}
+
+    .form-control:focus {
+        border-color: #a876d5;
+        box-shadow: 0 0 0 0.25rem rgba(111, 66, 193, 0.1);
+    }
+
+/* Glassmorphism Effect */
+.card-glass {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+    border-radius: 15px;
+}
+
+/* Purple Gradient Button */
+.btn-purple-gradient {
+    background: linear-gradient(135deg, #6f42c1 0%, #a876d5 100%);
+    color: white;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+    .btn-purple-gradient:hover {
+        transform: scale(1.05);
+        box-shadow: 0 5px 15px rgba(111, 66, 193, 0.4);
+        color: white;
+    }
+
+/* Dashboard Cards */
+.dashboard-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    border: none;
+}
+
+/* Modern Table */
+.table-modern thead th {
+    background-color: #f8f9fa;
+    border-bottom: none;
+    color: #6c757d;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+}
+
+.badge-soft-success {
+    background: #d1e7dd;
+    color: #0f5132;
+    padding: 5px 12px;
+    border-radius: 50px;
+}
+
+.badge-soft-warning {
+    background: #fff3cd;
+    color: #856404;
+    padding: 5px 12px;
+    border-radius: 50px;
+}
+
+/* Custom Purple Gradient Navbar */
+.navbar-custom {
+    background: linear-gradient(135deg, #4b2a8b 0%, #6f42c1 100%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 0.8rem 1rem;
+}
+
+    /* Enhancing Navbar Brand (Logo Text) */
+    .navbar-custom .navbar-brand {
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: none;
+        font-size: 1.25rem;
+    }
+
+    /* Custom Hover Effects for Links */
+    .navbar-custom .nav-link {
+        font-weight: 500;
+        transition: color 0.3s ease;
+        margin: 0 5px;
+    }
+
+        .navbar-custom .nav-link:hover {
+            color: #a876d5 !important; /* Soft purple on hover */
+        }
+
+        /* Style for the Active Link */
+        .navbar-custom .nav-link.active {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+        }
+
+/* Style for the new Review Contract button */
+.btn-outline-purple {
+    border: 2px solid #6f42c1;
+    color: #6f42c1;
+    background: transparent;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+    .btn-outline-purple:hover {
+        background-color: #6f42c1;
+        color: white;
+        box-shadow: 0 5px 15px rgba(111, 66, 193, 0.2);
+    }
+
+/* Mixed-case brand color helper */
+.brand-purple {
+    color: #4b2a8b;
+}
+
+/* Badge styles for the table */
+.badge-soft-success {
+    background-color: #d1e7dd;
+    color: #0f5132;
+    padding: 5px 12px;
+    border-radius: 50px;
+}
+
+.badge-soft-warning {
+    background-color: #fff3cd;
+    color: #856404;
+    padding: 5px 12px;
+    border-radius: 50px;
+}
+
+/* Branding: Mixed Case 'CAnchor' as requested */
+.navbar-brand {
+    font-weight: 600;
+    text-transform: none !important;
+    color: #ffffff !important;
+}
+
+/* Navbar: Multi-line fonts as per image reference */
+.navbar-custom .nav-link {
+    font-size: 0.85rem;
+    font-weight: 500;
+    line-height: 1.2;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.9) !important;
+    padding: 0.5rem 1rem !important;
+}
+
+/* Dashboard Action Buttons */
+.btn-manage {
+    background: #ffffff;
+    color: #6f42c1;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.btn-review {
+    background: #6f42c1;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+/* Status Badge Styles */
+.badge-active {
+    background-color: #d1e7dd;
+    color: #0f5132;
+}
+
+.badge-pending {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+/* Action Icon Styling */
+.action-icon {
+    padding: 4px 8px;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    background: white;
+    cursor: pointer;
+}
+
+/* Global Theme Styles */
+body {
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Branding & Navbar Logic */
+.navbar-brand {
+    font-weight: 700;
+    text-transform: none !important;
+    letter-spacing: 0.5px;
+}
+
+/* Hero Section Card */
+.hero-card {
+    background: white;
+    border-radius: 15px;
+    border: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.brand-purple {
+    color: #6f42c1;
+}
+
+/* Stats Cards */
+.stat-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    border: none;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    border-left: 5px solid;
+}
+
+/* Action Buttons in Table */
+.btn-action {
+    padding: 4px 8px;
+    font-size: 0.85rem;
+    border-radius: 6px;
+    margin: 0 2px;
+    border: 1px solid #dee2e6;
+    background: white;
+    transition: all 0.2s;
+}
+
+    .btn-action:hover {
+        background: #f1f1f1;
+    }
+
+.text-view {
+    color: #0d6efd;
+}
+
+.text-edit {
+    color: #6c757d;
+}
+
+.text-delete {
+    color: #dc3545;
+}
+
+/* New Dashboard Header Buttons */
+.btn-review-outline {
+    border: 1px solid #dee2e6;
+    color: #333;
+    font-weight: 500;
+    padding: 8px 20px;
+    border-radius: 8px;
+}
+
+.btn-manage-purple {
+    background-color: #6f42c1;
+    color: white;
+    border: none;
+    font-weight: 500;
+    padding: 8px 20px;
+    border-radius: 8px;
+}
+
+    .btn-manage-purple:hover {
+        background-color: #5a32a3;
+        color: white;
+    }
+
+/* Shortcut Items */
+.shortcut-item {
+    background: #fcfcfc;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 12px;
+    border: 1px solid #f1f1f1;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: #333;
+    transition: transform 0.2s;
+}
+
+    .shortcut-item:hover {
+        transform: translateX(5px);
+        background: #fff;
+    }
+
+.badge-pending {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+.badge-active {
+    background-color: #d1e7dd;
+    color: #0f5132;
+}
+
+/* wwwroot/css/operations.css */
+
+/* Purple Theme Variables */
+:root {
+    --primary-purple: #6f42c1;
+    --hover-purple: #5a32a3;
+    --light-purple: #f8f5fe;
+}
+
+/* Card Styling */
+.main-form-card, .sidebar-card {
+    border-radius: 10px;
+}
+
+.sidebar-card {
+    min-height: 400px; /* To match the height of the main form */
+}
+
+/* Form Styling */
+.form-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 0.4rem;
+}
+
+.form-control, .form-select {
+    border: 1px solid #ced4da;
+    font-size: 0.95rem;
+    transition: border-color 0.2s;
+}
+
+    .form-control:focus {
+        border-color: var(--primary-purple);
+        box-shadow: 0 0 0 0.2rem rgba(111, 66, 193, 0.15);
+    }
+
+/* Editor Specifics */
+.editor-area {
+    resize: none;
+    border-radius: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.btn-white {
+    background-color: white;
+    color: #444;
+}
+
+/* Custom Purple Buttons */
+.btn-purple {
+    background-color: var(--primary-purple);
+    color: white;
+    border: none;
+    font-weight: 500;
+}
+
+    .btn-purple:hover {
+        background-color: var(--hover-purple);
+        color: white;
+    }
+
+.btn-outline-purple {
+    color: var(--primary-purple);
+    border: 1px solid var(--primary-purple);
+    background-color: transparent;
+}
+
+    .btn-outline-purple:hover {
+        background-color: var(--primary-purple);
+        color: white;
+    }
+
+/* Utility */
+.vr {
+    width: 1px;
+    background-color: #dee2e6;
+    height: 24px;
+}
+
+/* Container and Titles */
+.workflow-title {
+    color: #6f42c1;
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+
+.workflow-subtitle {
+    color: #6c757d;
+    font-size: 0.9rem;
+}
+
+/* Pending Badge */
+.badge-pending {
+    background-color: #ffda1a;
+    color: #000;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Card Styling */
+.workflow-card {
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+.card-title-main {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #333;
+}
+
+/* Table Styling */
+#approvalsTable thead {
+    background-color: #f8f9fa;
+    border-bottom: 2px solid #dee2e6;
+}
+
+#approvalsTable th {
+    font-weight: 600;
+    text-transform: capitalize;
+    padding: 12px 15px;
+}
+
+#approvalsTable td {
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+/* Action Buttons */
+.btn-approve {
+    background-color: #198754;
+    color: white;
+    border: none;
+    padding: 5px 15px;
+    font-size: 0.85rem;
+    border-radius: 4px;
+    margin-right: 5px;
+}
+
+    .btn-approve:hover {
+        background-color: #157347;
+        color: white;
+    }
+
+.btn-reject {
+    background-color: transparent;
+    color: #dc3545;
+    border: 1px solid #dc3545;
+    padding: 5px 15px;
+    font-size: 0.85rem;
+    border-radius: 4px;
+}
+
+    .btn-reject:hover {
+        background-color: #dc3545;
+        color: white;
+    }
+
+/* Page Title Styling */
+.page-title {
+    color: #333;
+    font-size: 1.75rem;
+}
+
+.card-title-text {
+    font-size: 1.1rem;
+    color: #444;
+}
+
+/* Table Styling to match Image 1 */
+.custom-audit-table {
+    width: 100%;
+}
+
+    .custom-audit-table thead th {
+        background-color: #fff;
+        color: #000;
+        font-weight: 700;
+        text-transform: none;
+        border-top: none;
+        border-bottom: 2px solid #f0f0f0;
+        padding: 12px 20px;
+    }
+
+    .custom-audit-table tbody td {
+        padding: 12px 20px;
+        color: #555;
+        border-bottom: 1px solid #f8f9fa;
+    }
+
+    /* Hover effect for rows */
+    .custom-audit-table tbody tr:hover {
+        background-color: #fcfaff;
+    }
+
+/* Purple Button to match Branding */
+.btn-purple {
+    background-color: #6f42c1;
+    color: white;
+    border: none;
+    font-weight: 500;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+    .btn-purple:hover {
+        background-color: #5a32a3;
+        color: white;
+    }
+
+/* Remove card border shadows for a flatter look if desired */
+.card {
+    border-radius: 8px !important;
+}
+
+/* Styling to match Image 1 perfectly */
+
+.page-title {
+    color: #2d3436;
+    font-size: 1.5rem;
+}
+
+/* Button Styling */
+.btn-export {
+    border-radius: 4px;
+    background: white;
+    color: #636e72;
+    padding: 6px 20px;
+    font-size: 0.9rem;
+}
+
+.btn-outline-purple {
+    border: 1px solid #6f42c1;
+    color: #6f42c1;
+    background: transparent;
+    border-radius: 4px;
+    padding: 6px 20px;
+}
+
+    .btn-outline-purple:hover {
+        background: #6f42c1;
+        color: white;
+    }
+
+/* Filter Card */
+.filter-card {
+    background: #fdfdfd;
+    border: 1px solid #eee !important;
+}
+
+    .filter-card .form-control,
+    .filter-card .form-select {
+        border-radius: 4px;
+        border: 1px solid #ddd;
+    }
+
+/* Table Design */
+.custom-table thead th {
+    background-color: #fff;
+    color: #000;
+    font-weight: 700;
+    border-bottom: 2px solid #f0f0f0;
+    padding: 15px 20px;
+}
+
+.custom-table tbody td {
+    padding: 12px 20px;
+    border-bottom: 1px solid #f8f9fa;
+    color: #2d3436;
+}
+
+/* Status Badges */
+.badge {
+    padding: 5px 10px;
+    font-weight: 500;
+    border-radius: 4px;
+}
+
+.badge-active {
+    background-color: #27ae60;
+    color: white;
+}
+
+.badge-expired {
+    background-color: #636e72;
+    color: white;
+}
+
+.badge-pending {
+    background-color: #f1c40f;
+    color: white;
+}
+
+/* Action Buttons in Table */
+.btn-action {
+    border: 1px solid #dee2e6;
+    background: white;
+    color: #6f42c1;
+    font-size: 0.8rem;
+    padding: 2px 8px;
+    margin: 0 2px;
+}
+
+    .btn-action:hover {
+        background: #f8f9fa;
+    }
+
+    .btn-action:disabled {
+        color: #ccc;
+        cursor: not-allowed;
+    }
+
+/* Styling for Client Dashboard */
+
+.page-title {
+    color: #333;
+}
+
+.metric-card {
+    background-color: #fff;
+    transition: transform 0.2s;
+}
+
+    .metric-card:hover {
+        transform: translateY(-3px);
+    }
+
+.btn-purple {
+    background-color: #6f42c1;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 20px;
+}
+
+    .btn-purple:hover {
+        background-color: #5a32a3;
+        color: white;
+    }
+
+/* Table Styling */
+.custom-client-table thead th {
+    background-color: #f8f9fa;
+    color: #444;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    padding: 15px 20px;
+    border-bottom: 2px solid #eee;
+}
+
+.custom-client-table tbody td {
+    padding: 15px 20px;
+    color: #555;
+    border-bottom: 1px solid #f1f1f1;
+}
+
+/* Status Badges */
+.badge {
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-weight: 500;
+}
+
+.badge-pending {
+    background-color: #f39c12;
+    color: white;
+}
+
+.badge-approved {
+    background-color: #27ae60;
+    color: white;
+}
+
+.badge-rejected {
+    background-color: #e74c3c;
+    color: white;
+}
+/* Styling for the Client-Only Experience */
+
+.metric-card {
+    border-radius: 8px;
+    background: #fff;
+}
+
+.border-danger-left {
+    border-left: 4px solid #dc3545 !important;
+}
+
+.btn-purple {
+    background-color: #6f42c1;
+    color: white;
+}
+
+    .btn-purple:hover {
+        background-color: #5a32a3;
+        color: white;
+    }
+
+.btn-outline-purple {
+    color: #6f42c1;
+    border-color: #6f42c1;
+}
+
+    .btn-outline-purple:hover {
+        background-color: #6f42c1;
+        color: white;
+    }
+
+.form-control-sm, .form-select-sm {
+    border-radius: 4px;
+    border: 1px solid #dee2e6;
+}
+
+.table thead th {
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid #f8f9fa;
+}
+
+.badge {
+    font-weight: 500;
+    padding: 0.5em 0.8em;
+}
+
+

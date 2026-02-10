@@ -1,0 +1,107 @@
+﻿@model IEnumerable<Team_CAnchor.Models.Contract>
+@{
+    Layout = "MasterDash";
+    var selected = ViewData["SelectedContract"] as Team_CAnchor.Models.Contract;
+}
+
+<div class="container-fluid p-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="fw-bold mb-0">Final Approval Workflow</h3>
+            <p class="text-muted small">Contracts approved by Legal ready for final publishing.</p>
+        </div>
+        <a asp-action="Dashboard" class="btn btn-sm btn-secondary rounded-pill px-3">Back to Dashboard</a>
+    </div>
+
+    @* --- SUCCESS MESSAGE (No JS) --- *@
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show border-0 shadow-sm mb-4" role="alert">
+            <i class="fas fa-check-circle me-2"></i> @TempData["Message"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="card border-0 shadow-sm rounded-4">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead class="bg-light">
+                    <tr class="text-muted small text-uppercase">
+                        <th class="ps-4">Contract Number</th>
+                        <th>Client Name</th>
+                        @* <th>State</th> *@
+                        <th class="text-center">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="ps-4 fw-bold text-primary">@item.ContractNumber</td>
+                            <td>@item.ClientName</td>
+                            
+                                @* Updated to Purple/Primary badge to match Legal Approved status *@
+                                @* <span class="badge bg-primary rounded-pill px-3">LEGAL APPROVED</span> *@
+                           
+                            <td class="text-center">
+                                <div class="d-flex justify-content-center gap-2">
+                                    <a asp-action="Approval_Workflow" asp-route-selectedId="@item.ContractId" class="btn btn-sm btn-outline-primary rounded-pill px-3">View Content</a>
+
+                                    @* Publish Button - Moves status to ACTIVE *@
+                                    <form asp-action="PublishContract" asp-route-id="@item.ContractId" method="post">
+                                        <button type="submit" class="btn btn-sm btn-success rounded-pill px-4" onclick="return confirm('Change status to ACTIVE and publish?')">
+                                            Publish
+                                        </button>
+                                    </form>
+
+                                    @* NEW: Reject Button - Moves status to TERMINATED *@
+                                    <form asp-action="RejectFromAdmin" asp-route-id="@item.ContractId" method="post">
+                                        <button type="submit" class="btn btn-sm btn-danger rounded-pill px-4" onclick="return confirm('Reject this contract? It will be terminated.')">
+                                            Reject
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="4" class="text-center py-5 text-muted small">No contracts currently awaiting final publishing.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@* Modal for Viewing Content *@
+@if (selected != null)
+{
+    <div class="modal d-block" style="background: rgba(0,0,0,0.6); z-index: 1050;">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+                <div class="modal-header bg-dark text-white border-0">
+                    <h5 class="modal-title fw-bold">Publish Review: @selected.ContractNumber</h5>
+                    <a asp-action="Approval_Workflow" class="btn-close btn-close-white shadow-none"></a>
+                </div>
+                <div class="modal-body p-4 bg-light">
+                    <div class="mb-3">
+                        <small class="text-muted fw-bold text-uppercase">Initial Requirements:</small>
+                        <div class="p-3 bg-white border rounded-3 mt-1 small">@selected.Requirements</div>
+                    </div>
+                    <div>
+                        <small class="text-muted fw-bold text-uppercase">Contract Draft Body:</small>
+                        <div class="p-4 border rounded-3 bg-white shadow-sm mt-1" style="white-space: pre-wrap; font-family: 'Times New Roman', serif; min-height: 250px; overflow-y: auto; max-height: 400px;">
+                            @selected.DraftBody
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 bg-light">
+                    <button type="button" class="btn btn-secondary rounded-pill px-4" onclick="window.location.href='@Url.Action("Approval_Workflow")'">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}

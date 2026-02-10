@@ -1,0 +1,77 @@
+﻿@model Team_CAnchor.Models.Data.User
+
+@{
+
+    Layout = "MasterLogin";
+
+    ViewData["Title"] = "Register";
+
+}
+
+<div class="auth-full-page">
+    <div class="auth-form-card" style="max-width: 600px; margin: 2rem auto; padding: 2rem; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+        <div class="d-flex align-items-center mb-4">
+            <img src="~/assets/logo.png" style="width: 50px; height: 50px; border-radius: 50%;" class="me-3">
+            <div>
+                <h3 class="brand-name">CAnchor</h3>
+                <div class="brand-sub">Create your account</div>
+            </div>
+        </div>
+
+        <form asp-action="Register" asp-controller="Auth" method="post">
+
+            @if (!ViewData.ModelState.IsValid)
+
+            {
+                <div class="alert alert-danger p-2" style="font-size: 0.85rem;">
+                    <div asp-validation-summary="All" class="text-danger"></div>
+                </div>
+
+            }
+
+            <input type="hidden" asp-for="Role" value="Client" />
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">CompanyName</label>
+                    <input asp-for="CompanyName" class="form-control" placeholder="Company name..." required />
+                    <span asp-validation-for="CompanyName" class="text-danger small"></span>
+                </div>
+
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Username</label>
+                    <input asp-for="Username" class="form-control" placeholder="johndoe" required />
+                    <span asp-validation-for="Username" class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Email Address</label>
+                    <input asp-for="Email" type="email" class="form-control" placeholder="name@company.com" required />
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Password</label>
+                    <input asp-for="Password" type="password" class="form-control" placeholder="••••••••" required />
+                    <span asp-validation-for="Password" class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Confirm Password</label>
+                    <input type="password" name="ConfirmPassword" class="form-control" placeholder="••••••••" required />
+                </div>
+            </div>
+
+
+            <button type="submit" class="btn btn-purple-grad w-100 py-2" style="font-weight: 600;">Register Now</button>
+        </form>
+
+        <div class="text-center mt-4">
+            <span class="text-muted">Already a member?</span>
+            <a href="@Url.Action("Login", "Auth")" style="color:#6f42c1; font-weight:700; text-decoration:none;">Sign In</a>
+        </div>
+    </div>
+</div>

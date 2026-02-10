@@ -1,0 +1,173 @@
+﻿@model List<Team_CAnchor.Models.Contract>
+@{
+    Layout = "ClientDash";
+    ViewData["Title"] = "Client Dashboard";
+    var renewalContract = ViewBag.RenewalPrompt as Team_CAnchor.Models.Contract;
+
+    // Calculate min start date (15 days from now) for the HTML picker
+    string minStartDate = DateTime.Now.AddDays(15).ToString("yyyy-MM-dd");
+}
+
+<div class="container py-3">
+
+    @* --- ADDED: RENEWAL ALERT BOX FOR CLIENT --- *@
+    @if (ViewBag.ExpiringSoonCount > 0)
+    {
+        <div class="alert alert-warning shadow-sm border-0 mb-4 rounded-4 p-3 d-flex align-items-center" style="background-color: #fff3cd; border-left: 6px solid #ffc107 !important;">
+            <div class="flex-shrink-0">
+                <i class="fas fa-exclamation-triangle fs-3 text-warning me-3"></i>
+            </div>
+            <div class="flex-grow-1">
+                <h5 class="fw-bold mb-1 text-dark">Contract Renewal Notice</h5>
+                <p class="mb-0 text-muted">You have <strong>@ViewBag.ExpiringSoonCount</strong> contract(s) expiring within the next 30 days. Please review the renewal prompts below.</p>
+            </div>
+        </div>
+    }
+
+    @* Alerts Section *@
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show shadow-sm border-0 mb-4" role="alert">
+            <strong>Error!</strong> @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show shadow-sm border-0 mb-4" role="alert">
+            <i class="fas fa-check-circle me-2"></i> @TempData["Message"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @* Renewal Modal (Triggers if contract is within 30 days and not yet decided) *@
+    @if (renewalContract != null)
+    {
+        <div class="modal fade show d-block" style="background: rgba(0,0,0,0.6); z-index: 1050;" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content shadow-lg border-0">
+                    <div class="modal-header bg-warning text-dark">
+                        <h5 class="modal-title fw-bold">⚠️ Contract Expiring Soon</h5>
+                    </div>
+                    <div class="modal-body text-center py-4">
+                        <p>Contract <strong>@renewalContract.ContractNumber</strong> expires on @renewalContract.EndDate?.ToString("dd MMM yyyy").</p>
+                        <h6>Would you like to renew this contract?</h6>
+                    </div>
+                    <div class="modal-footer justify-content-center border-0 pb-4">
+                        <form asp-action="HandleRenewal" method="post">
+                            <input type="hidden" name="contractId" value="@renewalContract.ContractId" />
+                            <button type="submit" name="decision" value="Yes" class="btn btn-success px-4 fw-bold">Yes, Renew</button>
+                            <button type="submit" name="decision" value="No" class="btn btn-danger px-4 ms-2 fw-bold">No, Terminate</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    @* Table Section *@
+    <div class="card shadow-sm border-0 mb-4 overflow-hidden">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Contract Number</th>
+                        <th>Version</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="fw-bold">@item.ContractNumber</td>
+                            <td>V@(item.Version.ToString("0.0"))</td>
+                            <td>@item.StartDate?.ToString("dd MMM yyyy")</td>
+                            <td>@item.EndDate?.ToString("dd MMM yyyy")</td>
+                            <td>
+                                @{
+                                    string badge = item.Status switch
+                                    {
+                                        "ACTIVE" => "bg-success",
+                                        "SUBMITTED" => "bg-primary",
+                                        "For Renewal" => "bg-dark",
+                                        "TERMINATED" => "bg-danger",
+                                        "TERMINATION REQUESTED" => "bg-danger",
+                                        _ => "bg-secondary"
+                                    };
+                                }
+                                <span class="badge @badge px-3 rounded-pill">@item.Status</span>
+                            </td>
+                            <td>
+                                @* --- TEXT-ONLY TERMINATION REASON --- *@
+                                @if (item.Status == "TERMINATED")
+                                {
+                                    <div class="border-start border-2 border-danger ps-2">
+                                        <small class="text-danger fw-bold d-block">Termination Reason:</small>
+                                        <span class="text-muted">@(string.IsNullOrEmpty(item.TerminationReason) ? "No reason specified." : item.TerminationReason)</span>
+                                    </div>
+                                }
+
+                                @if (item.Status == "ACTIVE")
+                                {
+                                    <a asp-action="DownloadContractPdf" asp-route-id="@item.ContractId" class="btn btn-sm btn-outline-danger px-3">
+                                        <i class="fas fa-file-pdf me-1"></i> PDF
+                                    </a>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    @* Request Form Section *@
+    <div class="card shadow-sm border-0 p-4 rounded-4">
+        <h5 class="fw-bold mb-3"><i class="fas fa-file-signature me-2"></i>Request New Contract</h5>
+
+        <p class="text-danger small mb-3">
+            <i class="fas fa-exclamation-circle me-1"></i>
+            <strong>Important:</strong> Once the contract is being approved, it cannot be terminated before the end date.
+        </p>
+
+        <form asp-action="SubmitRequest" method="post">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Client Name</label>
+                    <input name="ClientName" class="form-control" value="@ViewBag.ClientName" readonly />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label fw-bold">Start Date (Min 15 days lead)</label>
+                    <input name="StartDate" id="reqStart" type="date" class="form-control" min="@minStartDate" required />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label fw-bold">End Date(generaly give an year gap or more )</label>
+                    <input name="EndDate" id="reqEnd" type="date" class="form-control" required />
+                </div>
+                <div class="col-12">
+                    <label class="form-label fw-bold">Requirements / Notes</label>
+                    <textarea name="Requirements" class="form-control" rows="3" placeholder="Specify any additional terms or service requirements..." required></textarea>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary px-4 mt-3 fw-bold">Submit Request</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Ensure End Date is always after Start Date in UI
+        const startInput = document.getElementById('reqStart');
+        const endInput = document.getElementById('reqEnd');
+
+        startInput.addEventListener('change', function() {
+            if (this.value) {
+                endInput.min = this.value;
+            }
+        });
+    </script>
+}

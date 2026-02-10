@@ -1,0 +1,100 @@
+﻿@model Team_CAnchor.Models.Contract
+
+@{
+    Layout = "ClientDash";
+    ViewData["Title"] = "View Request";
+}
+
+<div class="container py-4">
+    <div class="mb-4 d-flex align-items-center justify-content-between">
+        <div>
+            <a asp-action="ClientDashboard" class="btn btn-sm btn-outline-secondary mb-2">
+                <i class="fas fa-arrow-left me-1"></i> Back to Dashboard
+            </a>
+            <h2 class="fw-bold">Request Details: REQ-@Model.ContractId</h2>
+        </div>
+        <div>
+            <span class="badge bg-info px-3 py-2 fs-6">@Model.Status</span>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <label class="text-muted small fw-bold text-uppercase d-block mb-1">Client Name</label>
+                    <p class="fs-5 fw-semibold text-dark">@Model.ClientName</p>
+                </div>
+                <div class="col-md-6">
+                    <label class="text-muted small fw-bold text-uppercase d-block mb-1">Contract Number</label>
+                    <p class="fs-5 @(string.IsNullOrEmpty(Model.ContractNumber) ? "text-muted italic" : "text-primary fw-bold")">
+                        @(Model.ContractNumber ?? "Pending Assignment")
+                    </p>
+                </div>
+
+                <hr class="my-3 text-muted opacity-25" />
+
+                <div class="col-md-4">
+                    <label class="text-muted small fw-bold text-uppercase d-block mb-1">Start Date</label>
+                    <p class="mb-0">
+                        @(Model.StartDate.HasValue? Model.StartDate.Value.ToLongDateString() : "Not Set")
+                    </p>
+                </div>
+                <div class="col-md-4">
+                    <label class="text-muted small fw-bold text-uppercase d-block mb-1">End Date</label>
+                    <p class="mb-0">
+                        @(Model.EndDate.HasValue? Model.EndDate.Value.ToLongDateString() : "Not Set")
+                    </p>
+                </div>
+                <div class="col-md-4">
+                    <label class="text-muted small fw-bold text-uppercase d-block mb-1">Submitted On</label>
+                    <p class="mb-0">
+                        @(Model.SubmittedOn.HasValue? Model.SubmittedOn.Value.ToLongDateString() : "Not Submitted")
+                    </p>
+                </div>
+
+                <hr class="my-3 text-muted opacity-25" />
+
+                @* NEW: REQUIREMENTS SECTION *@
+                <div class="col-12">
+                    <label class="text-muted small fw-bold text-uppercase d-block mb-2">Special Requirements</label>
+                    <div class="p-3 bg-light rounded border border-light-subtle">
+                        @if (!string.IsNullOrEmpty(Model.Requirements))
+                        {
+                            @* Use Html.Raw or replace newlines with <br/> to maintain formatting *@
+                            <p class="mb-0 text-dark" style="white-space: pre-wrap;">@Model.Requirements</p>
+                        }
+                        else
+                        {
+                            <p class="mb-0 text-muted fst-italic">No special requirements provided.</p>
+                        }
+                    </div>
+                </div>
+
+                <hr class="my-3 text-muted opacity-25" />
+
+                <div class="col-md-6">
+                    <label class="text-muted small fw-bold text-uppercase d-block mb-1">Version Control</label>
+                    <p class="mb-0">Version @Model.Version</p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <small class="text-muted">System Reference ID: @Model.ContractId</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .btn-outline-secondary:hover {
+            background-color: #6f42c1;
+            border-color: #6f42c1;
+            color: white;
+        }
+
+        .bg-light {
+            background-color: #f8f9fa !important;
+        }
+    </style>
+}

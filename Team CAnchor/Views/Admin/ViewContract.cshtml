@@ -1,0 +1,71 @@
+﻿@model Team_CAnchor.Models.Contract
+
+@{
+    Layout = "MasterDash";
+    ViewData["Title"] = "Request Details";
+}
+
+<div class="container py-4">
+    <div class="card border-0 shadow-sm rounded-3">
+        <div class="card-body p-5">
+            <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-3">
+                <h2 class="fw-bold mb-0">Request Details: @Model.ContractNumber</h2>
+                <span class="badge bg-info text-white px-3 py-2 text-uppercase">@Model.Status</span>
+            </div>
+
+            <div class="row g-4 mt-2">
+                <div class="col-md-6">
+                    <label class="text-muted small fw-bold text-uppercase d-block mb-1">Client Name</label>
+                    <p class="fs-4 fw-semibold text-dark">@Model.ClientName</p>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="text-muted small fw-bold text-uppercase d-block mb-1">Contract Number</label>
+                    <p class="fs-4 fw-semibold text-primary">@Model.ContractNumber</p>
+                </div>
+
+                <div class="col-12">
+                    <label class="text-muted small fw-bold text-uppercase d-block mb-1">Contract Duration (Dates)</label>
+                    <div class="bg-light p-3 rounded-2 border-start border-4 border-secondary">
+                        <span class="fs-5 fw-bold">
+                            @(Model.StartDate?.ToString("dd-MM-yyyy") ?? "N/A")
+                            <span class="mx-2 text-muted">—</span>
+                            @(Model.EndDate?.ToString("dd-MM-yyyy") ?? "N/A")
+                        </span>
+                    </div>
+                </div>
+
+                <div class="col-12 mt-4">
+                    <label class="text-muted small fw-bold text-uppercase d-block mb-1">Special Requirements</label>
+                    <div class="p-3 rounded-2 border" style="background-color: #fdfdfd; min-height: 100px;">
+                        @if (!string.IsNullOrEmpty(Model.Requirements))
+                        {
+                            <p class="mb-0 text-dark" style="white-space: pre-wrap;">@Model.Requirements</p>
+                        }
+                        else
+                        {
+                            <p class="mb-0 text-muted fst-italic">No additional requirements provided.</p>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-5 d-flex gap-3">
+                @* --- UPDATED LOGIC BELOW --- *@
+                @* We now show the button if status is SUBMITTED, Requested, OR "For Renewal" *@
+                @if (Model.Status == "SUBMITTED" || Model.Status == "Requested" || Model.Status == "For Renewal")
+                {
+                    <form asp-action="SendToOperations" asp-route-id="@Model.ContractId" method="post">
+                        <button type="submit" class="btn btn-warning px-4 py-2 fw-bold text-dark shadow-sm">
+                            Send to Operations
+                        </button>
+                    </form>
+                }
+
+                <a asp-action="Dashboard" class="btn btn-outline-secondary px-4 py-2 shadow-sm">
+                    Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

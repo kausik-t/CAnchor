@@ -1,0 +1,55 @@
+﻿@{
+
+    Layout = "MasterLogin";
+
+    ViewData["Title"] = "Login";
+
+}
+<div class="auth-full-page">
+    <div class="auth-form-card" style="max-width: 500px;">
+        <div class="d-flex align-items-center mb-4">
+            <img src="~/assets/logo.png" style="width: 50px; height: 50px; border-radius: 50%;" class="me-3">
+            <div>
+                <h3 class="brand-name">CAnchor</h3>
+                <div class="brand-sub">Freight Contract Lifecycle</div>
+            </div>
+        </div>
+
+        @if (ViewBag.Error != null)
+
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i> @ViewBag.Error
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+
+        }
+
+        <form asp-action="Login" asp-controller="Auth" method="post">
+            <div class="mb-3">
+                <label class="form-label">Username</label>
+                <input type="text" name="Username" class="form-control" placeholder="Enter username" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input type="password" name="Password" class="form-control" placeholder="Enter password" required>
+            </div>
+            <div class="mb-4">
+                <label class="form-label">Role</label>
+                <select name="Role" class="form-select" required>
+                    <option value="">Choose a role...</option>
+                    <option>Admin</option>
+                    <option>Legal</option>
+                    <option>Operations</option>
+                    <option>Client</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-purple-grad w-100">Sign in</button>
+        </form>
+
+        <div class="text-center mt-4">
+            <span class="text-muted">New here?</span>
+            <a href="@Url.Action("Register", "Auth")" style="color:#6f42c1; font-weight:700; text-decoration:none;">Register</a>
+        </div>
+    </div>
+</div>

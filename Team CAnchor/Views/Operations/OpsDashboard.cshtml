@@ -1,0 +1,172 @@
+﻿@model IEnumerable<Team_CAnchor.Models.Contract>
+@{
+    Layout = "OpsDash";
+    var selected = ViewData["SelectedContract"] as Team_CAnchor.Models.Contract;
+}
+
+<div class="container-fluid p-4">
+    <div class="row">
+        @* Sidebar: Incoming & Active Drafts *@
+        <div class="col-md-4 order-md-2">
+            <div class="card p-3 shadow-sm border-0 mb-4">
+                <h6 class="fw-bold mb-3 border-bottom pb-2 text-primary">Incoming Requests</h6>
+                <div class="list-group list-group-flush">
+                    @* FILTERED & SORTED: 
+                       Only shows items explicitly sent by Admin or newly submitted.
+                       The list is already sorted by Date from the Controller.
+                    *@
+                    @foreach (var item in Model.Where(c => c.Status == "Sent to Operations" || c.Status == "For Renewal" || c.Status == "SUBMITTED"))
+                    {
+                        <a asp-action="OpsDashboard" asp-route-selectedId="@item.ContractId"
+                           class="list-group-item list-group-item-action border rounded mb-2 @(selected?.ContractId == item.ContractId ? "bg-light border-primary" : "")">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <b>@item.ContractNumber</b><br />
+                                    <small class="text-muted">@item.ClientName</small>
+                                </div>
+                                <div class="text-end">
+                                    @if (item.Status == "For Renewal")
+                                    {
+                                        <span class="badge bg-info text-dark" style="font-size: 0.65rem;">RENEWAL</span>
+                                    }
+                                    else if (item.Status == "SUBMITTED")
+                                    {
+                                        <span class="badge bg-danger" style="font-size: 0.65rem;">NEW</span>
+                                    }
+                                    <br />
+                                    <small class="text-muted" style="font-size: 0.7rem;">@item.SubmittedOn?.ToString("MMM dd")</small>
+                                </div>
+                            </div>
+                        </a>
+                    }
+                    @if (!Model.Any(c => c.Status == "Sent to Operations" || c.Status == "For Renewal" || c.Status == "SUBMITTED"))
+                    {
+                        <small class="text-center text-muted">No incoming requests.</small>
+                    }
+                </div>
+            </div>
+
+            <div class="card p-3 shadow-sm border-0">
+                <h6 class="fw-bold mb-3 border-bottom pb-2 text-secondary">Active Drafts</h6>
+                <div class="list-group list-group-flush">
+                    @foreach (var item in Model.Where(c => c.Status == "Draft Created"))
+                    {
+                        <a asp-action="OpsDashboard" asp-route-selectedId="@item.ContractId"
+                           class="list-group-item list-group-item-action border rounded mb-2 @(selected?.ContractId == item.ContractId ? "bg-light border-secondary" : "")">
+                            <div class="d-flex justify-content-between">
+                                <b>@item.ContractNumber</b>
+                                <small class="text-muted" style="font-size: 0.7rem;">@item.SubmittedOn?.ToString("MMM dd")</small>
+                            </div>
+                            <small class="text-muted d-block text-truncate">@item.Requirements</small>
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+
+        @* Main Content: Drafting Area *@
+        <div class="col-md-8 order-md-1">
+            <div class="card p-4 shadow-sm border-0">
+                <div class="d-flex justify-content-between mb-4">
+                    <h5 class="fw-bold">
+                        @(selected?.Status == "For Renewal" ? "Process Renewal Draft" : "Draft Contract")
+                    </h5>
+                    @if (selected != null)
+                    {
+                        <button type="button" class="btn btn-sm btn-outline-primary" onclick="loadTemplate()">Load Standard Template</button>
+                    }
+                </div>
+
+                @if (selected != null)
+                {
+                    <form method="post">
+                        <input type="hidden" name="contractId" value="@selected.ContractId" />
+
+                        <div class="p-3 bg-light rounded border mb-4">
+                            <div class="row">
+                                <div class="col-6">
+                                    <b>Number:</b> @selected.ContractNumber
+                                    @if (selected.Status == "For Renewal")
+                                    {
+                                        <span class="ms-2 badge bg-warning text-dark">Renewal Request</span>
+                                    }
+                                </div>
+                                <div class="col-6 text-end">
+                                    <b>Current Version:</b> V@(selected.Version)
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="text-primary small fw-bold">Client Requirements</label>
+                            <div class="p-3 bg-white border rounded small text-muted" style="min-height: 60px;">
+                                @(string.IsNullOrEmpty(selected.Requirements) ? "No special requirements listed." : selected.Requirements)
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="small fw-bold">Start Date</label>
+                                <input type="date" name="startDate" class="form-control bg-light"
+                                       value="@(selected.Status == "For Renewal" ? ViewBag.SuggestedStart : selected.StartDate?.ToString("yyyy-MM-dd"))"
+                                       readonly />
+                                @if (selected.Status == "For Renewal")
+                                {
+                                    <small class="text-info"><i class="fas fa-lock me-1 small"></i>Starts day after previous expiry.</small>
+                                }
+                            </div>
+                            <div class="col-md-6">
+                                <label class="small fw-bold">End Date</label>
+                                <input type="date" name="endDate" class="form-control bg-light"
+                                       value="@(selected.Status == "For Renewal" ? ViewBag.SuggestedEnd : selected.EndDate?.ToString("yyyy-MM-dd"))"
+                                       readonly />
+                                @if (selected.Status == "For Renewal")
+                                {
+                                    <small class="text-info"><i class="fas fa-lock me-1 small"></i>Standard 1-year renewal.</small>
+                                }
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="small fw-bold">Contract Terms & Conditions</label>
+                            <textarea name="draftBody" id="draftEditor" class="form-control" rows="12">@selected.DraftBody</textarea>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            @if (selected.Status == "For Renewal" || selected.Status == "Sent to Operations" || selected.Status == "SUBMITTED")
+                            {
+                                <button type="submit" formaction="@Url.Action("SaveDraft", "Ops")" class="btn btn-success px-4 fw-bold">
+                                    @(selected.Status == "For Renewal" ? "Apply Renewal & Save" : "Save Initial Draft")
+                                </button>
+                            }
+                            else
+                            {
+                                <button type="submit" formaction="@Url.Action("SaveDraft", "Ops")" class="btn btn-secondary px-4">Update Draft</button>
+                                <button type="submit" formaction="@Url.Action("SendToLegal", "Ops")" class="btn btn-warning px-4 fw-bold">Send to Legal Approval</button>
+                            }
+
+                            <a href="@Url.Action("ExportPdf", "Ops", new { id = selected.ContractId })" class="btn btn-outline-danger">
+                                <i class="fas fa-file-pdf me-1"></i> Preview PDF
+                            </a>
+                        </div>
+                    </form>
+                }
+                else
+                {
+                    <div class="text-center py-5 text-muted">
+                        <i class="fas fa-file-signature display-1 mb-3"></i>
+                        <p>Select an incoming request from the sidebar to start drafting.</p>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function loadTemplate() {
+        const client = "@(selected?.ClientName ?? "Client")";
+        const text = `FREIGHT SERVICES AGREEMENT\n\nParties: ${client} and CAnchor.\n\n1. SCOPE: CAnchor provides logistics support.\n2. RENEWAL: This contract is subject to annual review.\n3. LIABILITY: Standard freight industry terms apply.`;
+        document.getElementById("draftEditor").value = text;
+    }
+</script>

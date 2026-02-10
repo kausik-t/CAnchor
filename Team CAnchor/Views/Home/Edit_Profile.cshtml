@@ -1,0 +1,57 @@
+﻿@model Team_CAnchor.Models.Data.User
+@{
+    Layout = (Model.Role == "Client") ? "ClientDash" : "MasterDash";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold text-purple"><i class="bi bi-pencil-square me-2"></i>Edit Profile</h2>
+        <a asp-action="User_Profile" class="btn btn-light border btn-sm shadow-sm">← Back to Profile</a>
+    </div>
+
+    <div class="card border-0 shadow-sm p-4 rounded-4">
+        <form asp-action="UpdateProfile" method="post">
+            <input type="hidden" asp-for="userId" />
+
+            <h6 class="fw-bold text-muted mb-4 pb-2 border-bottom">BASIC INFORMATION</h6>
+            <div class="row g-3 mb-5">
+                <div class="col-md-6">
+                    <label class="form-label small fw-bold">Username</label>
+                    <input asp-for="Username" class="form-control" />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label small fw-bold">Company Name</label>
+                    <input asp-for="CompanyName" class="form-control" readonly />
+                </div>
+                <div class="col-md-12">
+                    <label class="form-label small fw-bold">Email Address</label>
+                    <input asp-for="Email" class="form-control" />
+                </div>
+            </div>
+
+            <h6 class="fw-bold text-muted mb-3 pb-2 border-bottom">CHANGE PASSWORD (Optional)</h6>
+            <div class="alert alert-info py-2 small border-0" style="background-color: #e3f2fd; color: #0d47a1;">
+                <i class="bi bi-info-circle-fill me-2"></i>Leave password fields empty if you don't want to change your password.
+            </div>
+            <div class="row g-3">
+                <div class="col-12">
+                    <label class="form-label small fw-bold">Current Password</label>
+                    <input type="password" class="form-control" placeholder="Enter current password" />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label small fw-bold">New Password</label>
+                    <input type="password" class="form-control" placeholder="Enter new password" />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label small fw-bold">Confirm New Password</label>
+                    <input type="password" class="form-control" placeholder="Confirm new password" />
+                </div>
+            </div>
+
+            <div class="mt-5 d-flex justify-content-end gap-2">
+                <a asp-action="User_Profile" class="btn btn-light border px-4">Cancel</a>
+                <button type="submit" class="btn btn-primary px-4 shadow">Save Changes</button>
+            </div>
+        </form>
+    </div>
+</div>

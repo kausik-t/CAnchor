@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36811.4
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Team CAnchor", "Team CAnchor\Team CAnchor.csproj", "{A19E0028-02CA-4EB3-9B5B-0046B88F0CC9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Team CAnchor.API", "Team CAnchor.API\Team CAnchor.API.csproj", "{7158ED33-BD11-4E96-8942-73BD18360541}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A19E0028-02CA-4EB3-9B5B-0046B88F0CC9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A19E0028-02CA-4EB3-9B5B-0046B88F0CC9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A19E0028-02CA-4EB3-9B5B-0046B88F0CC9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A19E0028-02CA-4EB3-9B5B-0046B88F0CC9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7158ED33-BD11-4E96-8942-73BD18360541}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7158ED33-BD11-4E96-8942-73BD18360541}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7158ED33-BD11-4E96-8942-73BD18360541}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7158ED33-BD11-4E96-8942-73BD18360541}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {03E70424-FA35-4204-B600-C7309FA96A99}
+	EndGlobalSection
+EndGlobal

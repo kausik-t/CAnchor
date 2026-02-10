@@ -1,0 +1,91 @@
+﻿@{
+
+    ViewData["Title"] = "Index Page";
+
+    Layout = "_Layout";
+
+}
+
+<section class="hero-section">
+    <div class="hero-content">
+        <div class="hero-logo">
+            <img src="@(Url.Content("~/assets/logo.png"))" alt="CAnchor logo">
+        </div>
+        <h1 class="hero-title">CAnchor</h1>
+        <p class="hero-subtitle">Freight Contract Lifecycle Management</p>
+        <p class="hero-description">
+
+            Streamline your freight contract management with CAnchor. From contract creation and negotiation to compliance and renewal management, we provide a comprehensive solution for the entire contract lifecycle.
+        </p>
+        <div class="cta-buttons">
+            <a href="@Url.Action("Login", "Auth")" class="btn-primary-cta">Get Started</a>
+            <a href="#features" class="btn-primary-cta" style="background: linear-gradient(90deg, #a876d5, #6f42c1); opacity: 0.85;">Learn More</a>
+        </div>
+    </div>
+</section>
+
+<section class="features-section" id="features">
+    <div class="container-fluid">
+        <h2 class="section-title">Key Features</h2>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">📋</div>
+                <h5>Contract Management</h5>
+                <p>Create, edit, and manage all your freight contracts in one centralized platform with version control.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">✅</div>
+                <h5>Approval Workflow</h5>
+                <p>Streamlined approval processes with legal review and administrative oversight for contracts.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h5>Compliance & Audit</h5>
+                <p>Track compliance requirements and maintain detailed audit logs of all contract activities.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔔</div>
+                <h5>Renewal Alerts</h5>
+                <p>Never miss a renewal deadline with automated alerts and proactive tracking notifications.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚙️</div>
+                <h5>Operations</h5>
+                <p>Draft and manage contract content with rich formatting and collaboration tools for teams.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">👤</div>
+                <h5>User Profiles</h5>
+                <p>Manage accounts and preferences with role-based access control for security and compliance.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="contract-details">
+    <div class="container">
+        <h2 class="section-title">About Contract Management</h2>
+        <div class="row mt-4">
+            <div class="col-lg-6 mb-4">
+                <div class="contract-info">
+                    <h4>📝 Contract Creation</h4>
+                    <p>Start by creating a new contract with all necessary details including parties, terms, dates, and payment conditions.</p>
+                </div>
+                <div class="contract-info">
+                    <h4>✔️ Approval Process</h4>
+                    <p>Route contracts through defined approval workflows with legal and management oversight.</p>
+                </div>
+            </div>
+            <div class="col-lg-6 mb-4">
+                <div class="contract-info">
+                    <h4>📅 Renewal Management</h4>
+                    <p>Get automatic alerts before contract expiration to ensure continuous service continuity.</p>
+                </div>
+                <div class="contract-info">
+                    <h4>📊 Compliance Audit</h4>
+                    <p>Maintain complete audit trails for all contract actions for regulatory compliance.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

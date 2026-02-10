@@ -1,0 +1,77 @@
+﻿@model IEnumerable<Team_CAnchor.Models.Contract>
+@{
+    Layout = "LegalDash";
+    var selected = ViewData["SelectedContract"] as Team_CAnchor.Models.Contract;
+}
+
+<div class="container-fluid p-4">
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-info alert-dismissible fade show border-0 shadow-sm mb-4" role="alert">
+            @TempData["Message"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <h3 class="fw-bold mb-3">Legal Approval Queue</h3>
+
+    <div class="card shadow-sm border-0 rounded-4">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead class="bg-light">
+                    <tr>
+                        <th class="ps-4">Contract No</th>
+                        <th>Client</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="ps-4 fw-bold">@item.ContractNumber</td>
+                            <td>@item.ClientName</td>
+                            <td class="text-center">
+                                <div class="d-flex justify-content-center gap-2">
+                                    @* FIXED: Ensure this reloads the page with the selected ID *@
+                                    <a asp-action="Dashboard" asp-route-selectedId="@item.ContractId" class="btn btn-sm btn-outline-primary rounded-pill">View</a>
+
+                                    <form asp-action="Approve" method="post">
+                                        <input type="hidden" name="contractId" value="@item.ContractId" />
+                                        <button type="submit" class="btn btn-sm btn-success rounded-pill">Approve</button>
+                                    </form>
+
+                                    <form asp-action="Reject" method="post">
+                                        <input type="hidden" name="contractId" value="@item.ContractId" />
+                                        <button type="submit" class="btn btn-sm btn-danger rounded-pill">Reject</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@if (selected != null)
+{
+    <div class="modal d-block" style="background: rgba(0,0,0,0.5); z-index: 1050;">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title">Review: @selected.ContractNumber</h5>
+                    <a asp-action="Dashboard" class="btn-close btn-close-white"></a>
+                </div>
+                <div class="modal-body">
+                    <h6>Draft Content:</h6>
+                    <div class="p-3 border rounded bg-light" style="white-space: pre-wrap;">@selected.DraftBody</div>
+                </div>
+                <div class="modal-footer">
+                    <a asp-action="Dashboard" class="btn btn-secondary">Close</a>
+                </div>
+            </div>
+        </div>
+    </div>
+}

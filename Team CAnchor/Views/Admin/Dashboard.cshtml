@@ -1,0 +1,172 @@
+﻿@model Team_CAnchor.Models.AdminDashboardViewModel
+@{
+    Layout = "MasterDash";
+}
+
+<div class="container-fluid p-4">
+    @* Success Message *@
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show shadow-sm border-0 mb-4 rounded-3" role="alert">
+            <div class="d-flex align-items-center">
+                <i class="fas fa-check-circle me-3 fs-4"></i>
+                <div>
+                    <strong>Action Successful!</strong><br />
+                    @TempData["Message"]
+                </div>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    @* Header *@
+    <div class="card border-0 shadow-sm p-4 mb-4 rounded-4 bg-white">
+        <div class="row align-items-center">
+            <div class="col-md-7 border-start border-4 border-primary ps-4">
+                <h2 class="fw-bold mb-1">Welcome to CAnchor</h2>
+                <p class="text-muted mb-2">Overview of contracts and approvals.</p>
+                <span class="badge rounded-pill bg-warning text-dark px-3">@Model.PendingReviews pending tasks</span>
+            </div>
+            <div class="col-md-5 text-md-end">
+                <a asp-action="Approval_Workflow" class="btn btn-outline-secondary rounded-pill px-4">Review Approvals</a>
+            </div>
+        </div>
+    </div>
+
+    @* Renewal Alert Box *@
+    @if (Model.ExpiryAlerts > 0)
+    {
+        <div class="alert alert-warning shadow-sm border-0 mb-4 rounded-4 p-3 d-flex align-items-center" style="background-color: #fff3cd; border-left: 6px solid #ffc107 !important;">
+            <div class="flex-shrink-0">
+                <i class="fas fa-exclamation-triangle fs-3 text-warning me-3"></i>
+            </div>
+            <div class="flex-grow-1">
+                <h5 class="fw-bold mb-1 text-dark">Contract Renewal Alerts</h5>
+                <p class="mb-0 text-muted">You have <strong>@Model.ExpiryAlerts</strong> contract(s) expiring within the next 30 days.</p>
+            </div>
+            <div class="ms-auto">
+                <a asp-action="Renewal_Alert" class="btn btn-warning rounded-pill px-4 fw-bold">View All Alerts</a>
+            </div>
+        </div>
+    }
+
+    @* Table *@
+    <div class="card border-0 shadow-sm p-4">
+        <h5 class="fw-bold mb-4">List Of Contracts</h5>
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr class="text-muted small text-uppercase">
+                        <th>Contract Number</th>
+                        <th>Client Name</th>
+                        <th>Status</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.RecentContracts)
+                    {
+                        bool isTerminated = item.Status?.ToUpper() == "TERMINATED";
+                        <tr>
+                            <td class="fw-bold">@item.ContractNumber</td>
+                            <td>@item.ClientName</td>
+                            <td>
+                                @{
+                                    string statusColor = item.Status?.ToUpper() switch
+                                    {
+                                        "ACTIVE" => "bg-success",
+                                        "LEGAL APPROVED" => "bg-success",
+                                        "TERMINATED" => "bg-danger",
+                                        _ => "bg-primary"
+                                    };
+                                }
+                                <span class="badge @statusColor px-3 rounded-pill">@item.Status</span>
+                            </td>
+                            <td class="text-center">
+                                <div class="d-flex justify-content-center gap-2">
+                                    <a asp-action="ViewContract" asp-route-id="@item.ContractId" class="btn btn-sm btn-outline-primary rounded-pill px-3">View</a>
+
+                                    @if (item.Status == "ACTIVE")
+                                    {
+                                        <a asp-action="DownloadContractPdf" asp-route-id="@item.ContractId" class="btn btn-sm btn-outline-danger rounded-pill px-3" title="Download PDF">
+                                            <i class="fas fa-file-pdf"></i>
+                                        </a>
+                                    }
+
+                                    @if (item.Status == "LEGAL APPROVED")
+                                    {
+                                        <span class="badge bg-light text-warning border border-warning px-3 d-flex align-items-center" style="font-size: 0.75rem; height: 31px;">
+                                            <i class="fas fa-info-circle me-1"></i> Publish Required
+                                        </span>
+                                    }
+
+                                    @if (!isTerminated)
+                                    {
+                                        @* Updated: Calls JS function to open Modal instead of immediate submit *@
+                                        <button type="button" class="btn btn-sm btn-outline-danger rounded-pill px-3"
+                                                onclick="openTerminateModal(@item.ContractId, '@item.ContractNumber')">
+                                            Terminate
+                                        </button>
+                                    }
+                                    else
+                                    {
+                                        <button class="btn btn-sm btn-light disabled rounded-pill px-3">Terminated</button>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@* --- TERMINATION MODAL --- *@
+<div class="modal fade" id="terminateModal" tabindex="-1" aria-labelledby="terminateModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg">
+            <div class="modal-header bg-danger text-white">
+                <h5 class="modal-title" id="terminateModalLabel">
+                    <i class="fas fa-hand-paper me-2"></i> Terminate Contract: <span id="modalContractNum"></span>
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form asp-action="DeleteContract" method="post">
+                <div class="modal-body p-4">
+                    <input type="hidden" name="id" id="modalContractId" />
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold text-dark">Reason for Termination</label>
+                        <textarea name="reason" class="form-control border-2" rows="4"
+                                  placeholder="Please provide a detailed reason for termination. This will be visible to the client."
+                                  required></textarea>
+                        <div class="form-text text-danger">
+                            <i class="fas fa-info-circle me-1"></i> This action cannot be undone.
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer bg-light border-0">
+                    <button type="button" class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-danger rounded-pill px-4 fw-bold">Confirm Termination</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+
+@section Scripts {
+    <script>
+        function openTerminateModal(id, contractNum) {
+            // Fill the hidden input and the display span
+            document.getElementById('modalContractId').value = id;
+            document.getElementById('modalContractNum').innerText = contractNum;
+
+            // Show the modal
+            var myModal = new bootstrap.Modal(document.getElementById('terminateModal'));
+            myModal.show();
+        }
+    </script>
+}

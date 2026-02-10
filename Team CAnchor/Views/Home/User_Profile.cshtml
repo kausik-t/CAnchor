@@ -1,0 +1,136 @@
+﻿@model Team_CAnchor.Models.Data.User
+
+@{
+
+    ViewData["Title"] = "My Profile";
+
+    // Updated Logic: If the role is Operations, use the OpsDash layout.
+
+    // Otherwise, use ClientDash for Clients or MasterDash for Admins.
+
+    if (Model.Role == "Operations")
+
+    {
+
+        Layout = "OpsDash";
+
+    }
+
+    else if (Model.Role == "Client")
+
+    {
+
+        Layout = "ClientDash";
+
+    }
+
+    else if (Model.Role == "Legal")
+
+    {
+
+        Layout = "LegalDash";
+
+    }
+
+    else
+
+    {
+
+        Layout = "MasterDash";
+
+    }
+
+}
+
+<div class="container-fluid py-4 bg-light">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-0"><i class="bi bi-person-circle me-2"></i>My Profile</h2>
+            <p class="text-muted small">View and manage your account information</p>
+        </div>
+        @* <a asp-action="Edit_Profile" class="btn btn-primary px-4 shadow-sm">
+            <i class="bi bi-pencil-square me-2"></i>Update Profile
+        </a> *@
+    </div>
+
+    @if (TempData["Success"] != null)
+
+    {
+        <div class="alert alert-success alert-dismissible fade show d-flex align-items-center mb-4 border-0 shadow-sm" role="alert">
+            <i class="bi bi-check-circle-fill me-2"></i>
+            <div>@TempData["Success"]</div>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+
+    }
+
+    <div class="row g-4">
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm text-center p-4 h-100">
+                <div class="mx-auto bg-purple text-white rounded-circle d-flex align-items-center justify-content-center mb-3 shadow"
+                     style="width: 120px; height: 120px; font-size: 3rem; background-color: #6f42c1 !important;">
+
+                    @(Model.Username?.Substring(0, 1).ToUpper())
+                </div>
+                <h3 class="fw-bold mb-0">@Model.Username</h3>
+                <p class="text-muted small">@Model.Email</p>
+                <span class="badge rounded-pill px-4 py-2 mb-4" style="background-color: #e2d9f3; color: #6f42c1;">
+                    <i class="bi bi-shield-lock-fill me-1"></i>@Model.Role
+                </span>
+
+                <hr class="opacity-25 my-4">
+
+                <div class="row">
+                    <div class="col-6 border-end text-center">
+                        <small class="text-muted fw-bold d-block mb-1">Status</small>
+                        <p class="text-success fw-bold small mb-0"><i class="bi bi-check-circle me-1"></i>Active</p>
+                    </div>
+                    <div class="col-6 text-center">
+                        <small class="text-muted fw-bold d-block mb-1">Member Since</small>
+                        <p class="fw-bold small mb-0 text-dark">@Model.CreatedDate.ToString("dd/MM/yy")</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm p-4 h-100">
+                <h5 class="fw-bold mb-4 text-purple"><i class="bi bi-info-circle me-2"></i>Account Details</h5>
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <label class="small fw-bold text-muted text-uppercase mb-1">Username</label>
+                        <div class="form-control bg-light border-0 py-2">@Model.Username</div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="small fw-bold text-muted text-uppercase mb-1">Company Name</label>
+                        <div class="form-control bg-light border-0 py-2">@Model.CompanyName</div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="small fw-bold text-muted text-uppercase mb-1">Email Address</label>
+                        <div class="form-control bg-light border-0 py-2">@Model.Email</div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="small fw-bold text-muted text-uppercase mb-1">Role</label>
+                        <div class="form-control bg-light border-0 py-2"><span class="badge bg-primary">@Model.Role</span></div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="small fw-bold text-muted text-uppercase mb-1">User ID</label>
+                        <div class="form-control bg-light border-0 py-2 text-danger fw-bold">#@Model.userId</div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="small fw-bold text-muted text-uppercase mb-1">Password</label>
+                        <div class="form-control bg-light border-0 py-2 text-muted">********</div>
+                    </div>
+                </div>
+                <div class="mt-auto pt-5">
+                    <a asp-action="Edit_Profile" class="btn btn-primary px-4 py-2">
+                        <i class="bi bi-pencil-square me-2"></i>Edit Profile
+                    </a>
+                    @* <button type="button" class="btn btn-outline-secondary px-4 py-2" onclick="window.print()">
+                        <i class="bi bi-printer me-2"></i>Print Profile
+                    </button> *@
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
